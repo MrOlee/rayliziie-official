@@ -1,4 +1,15 @@
 'use strict';
+/* Google Analytics 4 — Rayliziie Official */
+if (typeof document !== 'undefined') {
+  var gaScript = document.createElement('script');
+  gaScript.async = true;
+  gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-LHZZPLHGFB';
+  document.head.appendChild(gaScript);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', 'G-LHZZPLHGFB');
+}
 /* Rayliziie Official — logika kalkulator & generator dokumen.
    Fungsi hitung murni dipisah agar bisa diuji dengan Node. */
 
