@@ -202,3 +202,40 @@ body.modal-open{overflow:hidden}
  .cv-duakolom .cv-side,.cv-biru .cv-head,.cv-hijau .cv-sec h3{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .cv-photo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* Professional typography, spacing, margins per paper (preview mirrors print) */
+.doc-preview{font-family:Calibri,"Segoe UI",Arial,Helvetica,sans-serif;color:#1A202C}
+.doc-preview h2{font-size:1.6em;line-height:1.2}
+.doc-preview table th,.doc-preview table td{font-size:.95em;padding:.45em .4em}
+.doc-preview .muted{font-size:.92em}
+.doc-preview .sig{margin-top:2.6em;line-height:1.55}
+.doc-list,.cv-list{margin:.35em 0 .9em;padding-left:1.35em;line-height:inherit}
+.doc-list li,.cv-list li{margin-bottom:.32em;padding-left:.15em}
+.lamaran p{margin:0 0 .85em;line-height:inherit;text-align:justify;hyphens:auto}
+.lamaran-modern-ringkas p,.lamaran-via-email p{text-align:left}
+.lam-tanggal{margin-bottom:1.1em!important;text-align:left!important}
+.lam-tujuan{margin-bottom:1.2em!important;text-align:left!important;line-height:1.5}
+.lam-subjek{background:#EBF8FF;border:1px solid #BEE3F8;border-radius:8px;padding:.55em .8em;text-align:left!important;margin-bottom:1.2em!important}
+.lam-sig{text-align:left!important;margin-top:2.2em}
+.lam-sig-kontak{font-size:.94em;color:#2D3748}
+.cv h2{font-size:1.85em;letter-spacing:.01em}
+.cv-sub{font-size:1.08em;margin:.15em 0 .25em}
+.cv-sec{margin-top:1.35em;break-inside:avoid-page}
+.cv-sec h3{font-size:1em;margin:0 0 .5em;padding-bottom:.28em;break-after:avoid}
+.cv-sec p{line-height:inherit;margin:0 0 .5em}
+.cv-entri{margin:.75em 0 .3em!important;break-after:avoid}
+.cv-entri:first-child{margin-top:0!important}
+.cv-head-flex{gap:1.4em}
+.cv-photo{width:var(--foto-w,104px);height:var(--foto-h,130px)}
+.cv-photo-bulat{width:var(--foto-bulat,112px);height:var(--foto-bulat,112px)}
+.cv-navy .cv-head,.cv-biru .cv-head{margin:0 0 1.4em;padding:1.5em 1.7em;border-radius:10px}
+.cv-teal,.cv-duakolom{gap:1.8em}
+.cv-teal .cv-side,.cv-duakolom .cv-side{padding:1.5em 1.3em}
+.cv-garis{padding-left:1.4em}
+@media(max-width:680px){.doc-preview{padding:24px 20px}.cv-navy .cv-head,.cv-biru .cv-head{padding:1.2em}}
+@media print{
+ .doc-preview{border:0;box-shadow:none;min-height:0;overflow:visible;max-height:none;aspect-ratio:auto!important}
+ .cv-sec{break-inside:auto}
+ .cv-sec h3,.cv-entri{break-after:avoid}
+ .doc-list li,.cv-list li,.lamaran p{orphans:3;widows:3}
+ .cv-navy .cv-head,.cv-biru .cv-head,.lam-subjek,.cv-teal .cv-side,.cv-duakolom .cv-side,.cv-fresh .cv-sec h3,.cv-hijau .cv-sec h3{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

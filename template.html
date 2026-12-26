@@ -116,6 +116,17 @@
         </div>
         <label class="f"><span>Sumber info lowongan (opsional)</span><input id="lam-sumber" placeholder="mis. situs resmi perusahaan / LinkedIn / JobStreet"></label>
         <label class="f"><span>Pengalaman & keahlian relevan</span><textarea id="lam-isi" rows="3" placeholder="Tulis fakta tentang Anda: pengalaman, pencapaian terukur, keahlian yang relevan dengan posisi ini. Jangan mengarang — HRD akan memverifikasi."></textarea></label>
+        <label class="f"><span>Alasan tertarik pada perusahaan ini (opsional)</span><input id="lam-alasan" placeholder="mis. inovasi produk dan reputasinya di industri kesehatan"></label>
+        <div class="form-grid">
+          <label class="f"><span>Bidang pengalaman</span><input id="lam-bidang" placeholder="mis. administrasi perkantoran"></label>
+          <label class="f"><span>Keahlian utama (untuk pesan WhatsApp)</span><input id="lam-keahlian" placeholder="mis. Microsoft Excel, arsip digital"></label>
+        </div>
+        <label class="f"><span>Pencapaian utama (satu per baris, gunakan angka)</span><textarea id="lam-pencapaian" rows="3" placeholder="Meningkatkan penjualan online 35% dalam 6 bulan&#10;Melayani 50+ pelanggan per hari dengan kepuasan 98%"></textarea></label>
+        <label class="f"><span>LinkedIn / Portofolio (opsional)</span><input id="lam-linkedin" placeholder="linkedin.com/in/namaanda"></label>
+        <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="lam-portofolio" style="width:auto"> <span style="margin:0">Lampirkan portofolio (selain CV)</span></label>
+        <h3 style="margin-top:18px">Versi Pesan WhatsApp (gratis, siap salin)</h3>
+        <label class="f"><span>Teks lamaran singkat untuk HRD via WhatsApp</span><textarea id="lam-wa" rows="7" readonly></textarea></label>
+        <p><button class="btn small navy" id="btn-copy-wa" type="button">Salin Pesan WhatsApp</button> <span id="wa-copy-status" style="font-size:.9rem"></span></p>
       </div>
       <div class="card" data-doc-form="cv" style="display:none"><h3>Data CV</h3>
         <label class="f"><span>Desain CV</span><select id="cv-desain">
@@ -137,12 +148,22 @@
         <label class="f"><span>Nama lengkap</span><input id="cv-nama" placeholder="Nama Anda"></label>
         <div class="form-grid">
           <label class="f"><span>Jabatan / profesi</span><input id="cv-jabatan" placeholder="mis. Ahli Gizi"></label>
-          <label class="f"><span>Kontak</span><input id="cv-kontak" placeholder="Kota · 08xx · email"></label>
+          <label class="f"><span>Kota domisili</span><input id="cv-kota" placeholder="mis. Medan, Indonesia"></label>
+          <label class="f"><span>No. HP / WhatsApp</span><input id="cv-telepon" placeholder="08xx-xxxx-xxxx"></label>
+          <label class="f"><span>Email profesional</span><input id="cv-email" placeholder="nama@email.com"></label>
         </div>
-        <label class="f"><span>Ringkasan</span><textarea id="cv-ringkasan" rows="3" placeholder="2-3 kalimat tentang diri dan keahlian utama Anda."></textarea></label>
-        <label class="f"><span>Pengalaman (satu per baris)</span><textarea id="cv-pengalaman" rows="4" placeholder="2023–sekarang — Staf Gizi, RS Contoh: menangani ... (pencapaian terukur)&#10;2021–2023 — Enumerator penelitian: ..."></textarea></label>
-        <label class="f"><span>Pendidikan (satu per baris)</span><textarea id="cv-pendidikan" rows="3" placeholder="2017–2021 — S1 Gizi, Universitas ..."></textarea></label>
-        <label class="f"><span>Keahlian</span><textarea id="cv-keahlian" rows="2" placeholder="SPSS, food recall, Microsoft Excel, ..."></textarea></label>
+        <label class="f"><span>LinkedIn / Portofolio (opsional)</span><input id="cv-linkedin" placeholder="linkedin.com/in/namaanda"></label>
+        <label class="f"><span>Kontak lain (opsional)</span><input id="cv-kontak" placeholder="mis. situs pribadi"></label>
+        <label class="f"><span>Ringkasan profesional</span><textarea id="cv-ringkasan" rows="3" placeholder="Profesi + pengalaman + 1 keunggulan/pencapaian berdampak + tools utama. Samakan kata kunci dengan lowongan."></textarea></label>
+        <label class="f"><span>Pengalaman kerja (judul, lalu poin diawali tanda -)</span><textarea id="cv-pengalaman" rows="6" placeholder="Staf Gizi | RS Contoh — Jan 2023–Sekarang&#10;- Mengelola menu 120 pasien/hari dan menekan sisa makanan 25%&#10;- Menyusun laporan gizi bulanan dengan Microsoft Excel&#10;Enumerator | Universitas Contoh — 2021–2023&#10;- Mengumpulkan data food recall 300 responden"></textarea></label>
+        <label class="f"><span>Pendidikan (judul, lalu poin diawali tanda -)</span><textarea id="cv-pendidikan" rows="4" placeholder="Universitas Contoh — 2017–2021&#10;S1 Gizi | IPK 3.65/4.00&#10;- Ketua himpunan mahasiswa jurusan"></textarea></label>
+        <label class="f"><span>Hard skills (pisahkan koma)</span><textarea id="cv-hard" rows="2" placeholder="SPSS, food recall, Microsoft Excel"></textarea></label>
+        <div class="form-grid">
+          <label class="f"><span>Soft skills</span><input id="cv-soft" placeholder="Komunikasi, kerja sama tim, manajemen waktu"></label>
+          <label class="f"><span>Bahasa</span><input id="cv-bahasa" placeholder="Indonesia (aktif), Inggris (pasif)"></label>
+        </div>
+        <label class="f"><span>Keahlian lain (opsional)</span><textarea id="cv-keahlian" rows="2" placeholder="Keahlian tambahan di luar hard skills"></textarea></label>
+        <label class="f"><span>Sertifikasi / pelatihan (opsional, satu per baris)</span><textarea id="cv-sertifikasi" rows="2" placeholder="Sertifikat Kompetensi Gizi — LSP Contoh (2024)"></textarea></label>
       </div>
       <p style="margin-top:16px"><button class="btn navy" id="btn-print-doc" type="button">Cetak / Simpan PDF</button>
       <button class="btn" id="btn-print-watermark" type="button" style="display:none">Download dengan Watermark (Gratis)</button></p>
@@ -151,6 +172,16 @@
     </div>
     <div class="doc-preview" id="doc-preview" aria-label="Pratinjau dokumen"></div>
   </div>
+</div></section>
+
+<section class="block no-print"><div class="wrap prose">
+  <h2 class="sec">Rahasia Agar CV &amp; Lamaran Cepat Lolos Screening HRD</h2>
+  <ol class="steps">
+    <li><b>Sesuaikan kata kunci (keyword).</b> Baca deskripsi lowongan, lalu masukkan skill atau istilah yang sama persis ke bagian Ringkasan, Pengalaman, dan Keahlian CV Anda.</li>
+    <li><b>Gunakan angka.</b> “Meningkatkan omzet 25%” atau “Melayani 50+ pelanggan per hari” jauh lebih meyakinkan daripada “Bekerja keras dan bertanggung jawab”.</li>
+    <li><b>Nama file yang rapi.</b> Simpan PDF dengan format <b>CV_[Nama]_[Posisi].pdf</b> — generator ini otomatis memberi nama itu saat Anda menyimpan PDF. Hindari nama seperti CV_Terbaru_Fix2.pdf.</li>
+    <li><b>Satu halaman, maksimal dua</b> bila pengalaman di atas 5 tahun. Font bersih 10–11 pt, tanpa tabel rumit dan tanpa grafik bintang untuk skill.</li>
+  </ol>
 </div></section>
 
 <div class="pay-overlay" id="pay-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pay-title">
