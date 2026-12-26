@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator Invoice, Kwitansi, Surat Lamaran & CV Gratis — Rayliziie Official</title>
+<meta name="description" content="Buat invoice, kwitansi, surat lamaran kerja, dan CV sederhana secara gratis: isi form, pratinjau langsung, cetak atau simpan PDF. Tanpa daftar, data tidak dikirim ke server.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://rayliziie-official.my.id/template">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rayliziie Official">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Generator Invoice, Kwitansi, Surat Lamaran & CV Gratis — Rayliziie Official">
+<meta property="og:description" content="Buat invoice, kwitansi, surat lamaran kerja, dan CV sederhana secara gratis: isi form, pratinjau langsung, cetak atau simpan PDF. Tanpa daftar, data tidak dikirim ke server.">
+<meta property="og:url" content="https://rayliziie-official.my.id/template">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231A365D'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Rayliziie Official","url":"https://rayliziie-official.my.id/","inLanguage":"id-ID","publisher":{"@type":"Organization","name":"PT Rayliziie Media Digital"}}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="index.html"><span class="logo-mark">R</span><span>Rayliziie Official<small>PT RAYLIZIIE MEDIA DIGITAL</small></span></a>
+    <button class="menu-btn" type="button" aria-label="Buka menu">Menu</button>
+    <nav class="main" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="kalkulator.html">Kalkulator</a>
+        <a href="tools-ai.html">Tools AI</a>
+        <a href="template.html" class="active">Template</a>
+        <a href="produk.html">Produk</a>
+        <a href="resep.html">Resep</a>
+        <a href="beasiswa.html">Beasiswa</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap page-head">
+  <span class="tag">Generator Dokumen</span>
+  <h1>Generator Invoice, Kwitansi, Surat Lamaran & CV</h1>
+  <p>Isi formulir di kiri, pratinjau dokumen berubah langsung di kanan. Klik Cetak / Simpan PDF untuk mencetak atau menyimpan sebagai PDF. Data tidak dikirim ke server.</p>
+</div>
+<section class="block"><div class="wrap">
+  <div class="tabs no-print" role="tablist" aria-label="Jenis dokumen">
+    <button class="chip on" type="button" data-doc-tab="invoice">Invoice</button>
+    <button class="chip" type="button" data-doc-tab="kwitansi">Kwitansi</button>
+    <button class="chip" type="button" data-doc-tab="lamaran">Surat Lamaran</button>
+    <button class="chip" type="button" data-doc-tab="cv">CV Sederhana</button>
+  </div>
+  <div class="tpl-layout">
+    <div class="no-print">
+      <div class="card" data-doc-form="invoice"><h3>Data Invoice</h3>
+        <div class="form-grid">
+          <label class="f"><span>Nomor invoice</span><input id="inv-nomor" value="INV-001"></label>
+          <label class="f"><span>Tanggal</span><input type="date" id="inv-tanggal"></label>
+        </div>
+        <label class="f"><span>Dari (usaha Anda)</span><textarea id="inv-dari" rows="2" placeholder="Nama usaha&#10;Alamat / kontak"></textarea></label>
+        <label class="f"><span>Tagihan kepada</span><textarea id="inv-kepada" rows="2" placeholder="Nama klien&#10;Alamat / kontak"></textarea></label>
+        <label class="f"><span>Deskripsi jasa/produk</span><input id="inv-item" placeholder="mis. Jasa desain logo"></label>
+        <div class="form-grid">
+          <label class="f"><span>Qty</span><input type="number" id="inv-qty" value="1" min="0"></label>
+          <label class="f"><span>Harga satuan (Rp)</span><input type="number" id="inv-harga" value="500000" min="0"></label>
+        </div>
+        <label class="f"><span>Catatan pembayaran</span><textarea id="inv-catatan" rows="2" placeholder="mis. Transfer ke BCA 1234567890 a.n. ... jatuh tempo 7 hari"></textarea></label>
+        <label class="f"><span>Nama penanda tangan</span><input id="inv-ttd" placeholder="Nama Anda"></label>
+      </div>
+      <div class="card" data-doc-form="kwitansi" style="display:none"><h3>Data Kwitansi</h3>
+        <div class="form-grid">
+          <label class="f"><span>Nomor kwitansi</span><input id="kwi-nomor" value="KWT-001"></label>
+          <label class="f"><span>Tanggal</span><input type="date" id="kwi-tanggal"></label>
+        </div>
+        <label class="f"><span>Telah terima dari</span><input id="kwi-dari" placeholder="Nama pembayar"></label>
+        <label class="f"><span>Uang sejumlah (Rp)</span><input type="number" id="kwi-jumlah" value="500000" min="0"></label>
+        <label class="f"><span>Untuk pembayaran</span><input id="kwi-untuk" placeholder="mis. Pelunasan jasa desain"></label>
+        <div class="form-grid">
+          <label class="f"><span>Kota</span><input id="kwi-kota" placeholder="mis. Medan"></label>
+          <label class="f"><span>Nama penerima</span><input id="kwi-ttd" placeholder="Nama Anda"></label>
+        </div>
+      </div>
+      <div class="card" data-doc-form="lamaran" style="display:none"><h3>Data Surat Lamaran</h3>
+        <div class="form-grid">
+          <label class="f"><span>Kota</span><input id="lam-kota" placeholder="mis. Medan"></label>
+          <label class="f"><span>Tanggal</span><input type="date" id="lam-tanggal"></label>
+        </div>
+        <label class="f"><span>Ditujukan kepada</span><input id="lam-tujuan" placeholder="Bapak/Ibu HRD"></label>
+        <label class="f"><span>Perusahaan & alamat</span><textarea id="lam-perusahaan" rows="2" placeholder="PT Contoh Sejahtera&#10;Jl. Merdeka No. 1"></textarea></label>
+        <label class="f"><span>Nama lengkap</span><input id="lam-nama" placeholder="Nama Anda"></label>
+        <div class="form-grid">
+          <label class="f"><span>Pendidikan terakhir</span><input id="lam-pendidikan" placeholder="mis. S1 Gizi, Universitas ..."></label>
+          <label class="f"><span>Posisi yang dilamar</span><input id="lam-posisi" placeholder="mis. Staf Administrasi"></label>
+          <label class="f"><span>No. telepon</span><input id="lam-telepon" placeholder="08xx"></label>
+          <label class="f"><span>Email</span><input id="lam-email" placeholder="nama@email.com"></label>
+        </div>
+        <label class="f"><span>Paragraf pendukung</span><textarea id="lam-isi" rows="3" placeholder="Ceritakan singkat pengalaman/keahlian yang relevan dengan posisi ini."></textarea></label>
+      </div>
+      <div class="card" data-doc-form="cv" style="display:none"><h3>Data CV</h3>
+        <label class="f"><span>Nama lengkap</span><input id="cv-nama" placeholder="Nama Anda"></label>
+        <div class="form-grid">
+          <label class="f"><span>Jabatan / profesi</span><input id="cv-jabatan" placeholder="mis. Ahli Gizi"></label>
+          <label class="f"><span>Kontak</span><input id="cv-kontak" placeholder="Kota · 08xx · email"></label>
+        </div>
+        <label class="f"><span>Ringkasan</span><textarea id="cv-ringkasan" rows="3" placeholder="2-3 kalimat tentang diri dan keahlian utama Anda."></textarea></label>
+        <label class="f"><span>Pengalaman (satu per baris)</span><textarea id="cv-pengalaman" rows="4" placeholder="2023–sekarang — Staf Gizi, RS Contoh&#10;2021–2023 — Enumerator penelitian"></textarea></label>
+        <label class="f"><span>Pendidikan (satu per baris)</span><textarea id="cv-pendidikan" rows="3" placeholder="2017–2021 — S1 Gizi, Universitas ..."></textarea></label>
+        <label class="f"><span>Keahlian</span><textarea id="cv-keahlian" rows="2" placeholder="SPSS, food recall, Microsoft Excel, ..."></textarea></label>
+      </div>
+      <p style="margin-top:16px"><button class="btn navy" id="btn-print-doc" type="button">Cetak / Simpan PDF</button></p>
+      <p style="color:var(--muted);font-size:.9rem">Pada dialog cetak, pilih tujuan “Simpan sebagai PDF” untuk mengunduh berkas PDF. Hanya dokumennya yang tercetak.</p>
+    </div>
+    <div class="doc-preview" id="doc-preview" aria-label="Pratinjau dokumen"></div>
+  </div>
+</div></section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Rayliziie Official</h4>
+        <p>Hub resmi PT Rayliziie Media Digital: kalkulator &amp; tools gratis, direktori tools AI, generator dokumen, katalog produk digital, resep rumahan, dan panduan beasiswa — semua berbahasa Indonesia dan gratis dipakai.</p>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="kalkulator.html">Kalkulator &amp; Tools</a></li>
+          <li><a href="tools-ai.html">Direktori Tools AI</a></li>
+          <li><a href="template.html">Generator Dokumen</a></li>
+          <li><a href="produk.html">Produk &amp; Layanan</a></li>
+          <li><a href="resep.html">Resep Rumahan</a></li>
+          <li><a href="beasiswa.html">Beasiswa &amp; Lowongan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tentang Kami</h4>
+        <ul>
+          <li><a href="tentang.html">Tentang</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+          <li><a href="privasi.html">Kebijakan Privasi</a></li>
+          <li><a href="https://pt-rayliziie.my.id" target="_blank" rel="noopener">NutrisiDietMu</a></li>
+          <li><a href="https://www.instagram.com/akar.tuntas" target="_blank" rel="noopener">Instagram @akar.tuntas</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 PT Rayliziie Media Digital. Hasil kalkulator dan estimasi di situs ini bersifat edukatif, bukan nasihat keuangan, pajak, atau medis resmi.</div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

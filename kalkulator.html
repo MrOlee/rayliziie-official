@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Cicilan KPR, Zakat Mal, IMT, Kalori, Gaji Bersih — Rayliziie Official</title>
+<meta name="description" content="Kalkulator gratis berbahasa Indonesia: cicilan pinjaman/KPR, zakat mal, IMT/BMI, kebutuhan kalori TDEE, gaji bersih, konversi satuan, hitung umur dan selisih tanggal.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://rayliziie-official.my.id/kalkulator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rayliziie Official">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Kalkulator Cicilan KPR, Zakat Mal, IMT, Kalori, Gaji Bersih — Rayliziie Official">
+<meta property="og:description" content="Kalkulator gratis berbahasa Indonesia: cicilan pinjaman/KPR, zakat mal, IMT/BMI, kebutuhan kalori TDEE, gaji bersih, konversi satuan, hitung umur dan selisih tanggal.">
+<meta property="og:url" content="https://rayliziie-official.my.id/kalkulator">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231A365D'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Rayliziie Official","url":"https://rayliziie-official.my.id/","inLanguage":"id-ID","publisher":{"@type":"Organization","name":"PT Rayliziie Media Digital"}}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="index.html"><span class="logo-mark">R</span><span>Rayliziie Official<small>PT RAYLIZIIE MEDIA DIGITAL</small></span></a>
+    <button class="menu-btn" type="button" aria-label="Buka menu">Menu</button>
+    <nav class="main" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="kalkulator.html" class="active">Kalkulator</a>
+        <a href="tools-ai.html">Tools AI</a>
+        <a href="template.html">Template</a>
+        <a href="produk.html">Produk</a>
+        <a href="resep.html">Resep</a>
+        <a href="beasiswa.html">Beasiswa</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap page-head">
+  <span class="tag">Kalkulator & Tools Gratis</span>
+  <h1>Kalkulator Cicilan, Zakat, IMT, Kalori & Lainnya</h1>
+  <p>Semua dihitung langsung di perangkat Anda — tidak ada data yang dikirim ke server. Hasil bersifat perkiraan edukatif.</p>
+</div>
+<section class="block"><div class="wrap"><div class="grid c2">
+    <div class="card" id="cicilan"><h3>Cicilan Pinjaman / KPR</h3><p>Angsuran tetap (anuitas) dari pokok, bunga per tahun, dan tenor.</p>
+      <label class="f"><span>Pokok pinjaman (Rp)</span><input type="number" id="cic-pokok" value="300000000" min="0" inputmode="numeric"></label>
+      <div class="form-grid">
+        <label class="f"><span>Bunga (%/tahun)</span><input type="number" id="cic-bunga" value="7" min="0" step="0.1" inputmode="decimal"></label>
+        <label class="f"><span>Tenor (bulan)</span><input type="number" id="cic-tenor" value="240" min="1" inputmode="numeric"></label>
+      </div>
+      <button class="btn" id="btn-cicilan" type="button">Hitung Cicilan</button>
+      <div class="result" id="res-cicilan" role="status"></div></div>    <div class="card" id="zakat"><h3>Zakat Mal</h3><p>2,5% dari harta yang mencapai nisab (setara 85 gram emas) dan haul 1 tahun.</p>
+      <label class="f"><span>Total harta kena zakat (Rp)</span><input type="number" id="zak-harta" value="150000000" min="0" inputmode="numeric"></label>
+      <label class="f"><span>Harga emas saat ini (Rp/gram)</span><input type="number" id="zak-emas" value="1400000" min="0" inputmode="numeric"></label>
+      <button class="btn" id="btn-zakat" type="button">Hitung Zakat</button>
+      <div class="result" id="res-zakat" role="status"></div>
+      <p style="margin-top:12px">Isi harga emas terbaru dari sumber yang Anda percaya; nilai bawaan di atas hanya contoh isian.</p></div>    <div class="card" id="imt"><h3>IMT / BMI</h3><p>Indeks massa tubuh untuk skrining awal status gizi orang dewasa.</p>
+      <div class="form-grid">
+        <label class="f"><span>Berat badan (kg)</span><input type="number" id="imt-berat" value="65" min="1" step="0.1" inputmode="decimal"></label>
+        <label class="f"><span>Tinggi badan (cm)</span><input type="number" id="imt-tinggi" value="168" min="50" inputmode="numeric"></label>
+      </div>
+      <button class="btn" id="btn-imt" type="button">Hitung IMT</button>
+      <div class="result" id="res-imt" role="status"></div></div>
+    <div class="card" id="kalori"><h3>Kebutuhan Kalori Harian (TDEE)</h3><p>Rumus Mifflin-St Jeor. Klik tombol jenis kelamin &amp; aktivitas — hasil berubah langsung.</p>
+      <span style="font-size:.88rem;font-weight:600">Jenis kelamin</span>
+      <div class="btn-row" id="tdee-sex" data-chip-group data-value="pria" data-onchange="hitungTdee" role="group" aria-label="Jenis kelamin">
+        <button class="chip on" type="button" data-value="pria" aria-pressed="true">Pria</button>
+        <button class="chip" type="button" data-value="wanita" aria-pressed="false">Wanita</button>
+      </div>
+      <div class="form-grid">
+        <label class="f"><span>Usia (tahun)</span><input type="number" id="tdee-usia" value="25" min="1" inputmode="numeric"></label>
+        <label class="f"><span>Berat badan (kg)</span><input type="number" id="tdee-berat" value="65" min="1" step="0.1" inputmode="decimal"></label>
+        <label class="f"><span>Tinggi badan (cm)</span><input type="number" id="tdee-tinggi" value="168" min="50" inputmode="numeric"></label>
+      </div>
+      <span style="font-size:.88rem;font-weight:600">Tingkat aktivitas harian</span>
+      <div class="btn-row" id="tdee-aktivitas" data-chip-group data-value="1.55" data-onchange="hitungTdee" role="group" aria-label="Tingkat aktivitas">
+        <button class="chip" type="button" data-value="1.2" aria-pressed="false">Sangat ringan</button>
+        <button class="chip" type="button" data-value="1.375" aria-pressed="false">Ringan</button>
+        <button class="chip on" type="button" data-value="1.55" aria-pressed="true">Sedang</button>
+        <button class="chip" type="button" data-value="1.725" aria-pressed="false">Berat</button>
+        <button class="chip" type="button" data-value="1.9" aria-pressed="false">Sangat berat</button>
+      </div>
+      <button class="btn" id="btn-tdee" type="button">Hitung Kalori</button>
+      <div class="result" id="res-tdee" role="status"></div>
+    </div>
+    <div class="card" id="gaji"><h3>Gaji Bersih (Perkiraan)</h3><p>Gaji bruto dikurangi perkiraan BPJS Kesehatan & Ketenagakerjaan bagian karyawan.</p>
+      <label class="f"><span>Gaji pokok (Rp)</span><input type="number" id="gaji-pokok" value="6000000" min="0" inputmode="numeric"></label>
+      <div class="form-grid">
+        <label class="f"><span>Tunjangan tetap (Rp)</span><input type="number" id="gaji-tunjangan" value="1000000" min="0" inputmode="numeric"></label>
+        <label class="f"><span>Potongan lain (Rp)</span><input type="number" id="gaji-potongan" value="0" min="0" inputmode="numeric"></label>
+      </div>
+      <button class="btn" id="btn-gaji" type="button">Hitung Gaji Bersih</button>
+      <div class="result" id="res-gaji" role="status"></div>
+      <div class="warn">Ini <b>bukan</b> hitungan pajak resmi: PPh 21 tidak dihitung di sini karena bergantung status PTKP, NPWP, dan skema perusahaan. Gunakan slip gaji resmi Anda sebagai acuan akhir.</div></div>    <div class="card" id="konversi"><h3>Konversi Satuan</h3><p>Panjang, berat, dan suhu.</p>
+      <label class="f"><span>Jenis satuan</span>
+        <select id="konv-jenis"><option value="panjang">Panjang</option><option value="berat">Berat</option><option value="suhu">Suhu</option></select></label>
+      <label class="f"><span>Nilai</span><input type="number" id="konv-nilai" value="1" step="any" inputmode="decimal"></label>
+      <div class="form-grid">
+        <label class="f"><span>Dari</span><select id="konv-dari"></select></label>
+        <label class="f"><span>Ke</span><select id="konv-ke"></select></label>
+      </div>
+      <button class="btn" id="btn-konversi" type="button">Konversi</button>
+      <div class="result" id="res-konversi" role="status"></div></div>    <div class="card" id="umur"><h3>Hitung Umur</h3><p>Umur tepat dalam tahun, bulan, dan hari dari tanggal lahir.</p>
+      <label class="f"><span>Tanggal lahir</span><input type="date" id="umur-lahir"></label>
+      <button class="btn" id="btn-umur" type="button">Hitung Umur</button>
+      <div class="result" id="res-umur" role="status"></div></div>    <div class="card" id="selisih"><h3>Selisih Tanggal</h3><p>Jarak hari dan minggu antara dua tanggal.</p>
+      <div class="form-grid">
+        <label class="f"><span>Tanggal pertama</span><input type="date" id="sel-a"></label>
+        <label class="f"><span>Tanggal kedua</span><input type="date" id="sel-b"></label>
+      </div>
+      <button class="btn" id="btn-selisih" type="button">Hitung Selisih</button>
+      <div class="result" id="res-selisih" role="status"></div></div>
+</div>
+<div class="note"><b>Disclaimer:</b> seluruh kalkulator di halaman ini adalah alat bantu edukatif. Keputusan kredit, zakat, pajak, dan kesehatan sebaiknya dikonfirmasi ke bank, lembaga zakat, konsultan pajak, atau tenaga kesehatan terkait.</div>
+</div></section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Rayliziie Official</h4>
+        <p>Hub resmi PT Rayliziie Media Digital: kalkulator &amp; tools gratis, direktori tools AI, generator dokumen, katalog produk digital, resep rumahan, dan panduan beasiswa — semua berbahasa Indonesia dan gratis dipakai.</p>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="kalkulator.html">Kalkulator &amp; Tools</a></li>
+          <li><a href="tools-ai.html">Direktori Tools AI</a></li>
+          <li><a href="template.html">Generator Dokumen</a></li>
+          <li><a href="produk.html">Produk &amp; Layanan</a></li>
+          <li><a href="resep.html">Resep Rumahan</a></li>
+          <li><a href="beasiswa.html">Beasiswa &amp; Lowongan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Tentang Kami</h4>
+        <ul>
+          <li><a href="tentang.html">Tentang</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+          <li><a href="privasi.html">Kebijakan Privasi</a></li>
+          <li><a href="https://pt-rayliziie.my.id" target="_blank" rel="noopener">NutrisiDietMu</a></li>
+          <li><a href="https://www.instagram.com/akar.tuntas" target="_blank" rel="noopener">Instagram @akar.tuntas</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 PT Rayliziie Media Digital. Hasil kalkulator dan estimasi di situs ini bersifat edukatif, bukan nasihat keuangan, pajak, atau medis resmi.</div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
