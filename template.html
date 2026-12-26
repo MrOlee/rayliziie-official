@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Generator Invoice, Kwitansi, Surat Lamaran & CV Gratis — Rayliziie Official</title>
-<meta name="description" content="Buat invoice, kwitansi, surat lamaran kerja, dan CV sederhana secara gratis: isi form, pratinjau langsung, cetak atau simpan PDF. Tanpa daftar, data tidak dikirim ke server.">
+<title>Template CV Profesional & Surat Lamaran Kerja — Rayliziie Official</title>
+<meta name="description" content="6 template CV profesional dan 4 gaya surat lamaran kerja berbahasa Indonesia, plus generator invoice & kwitansi gratis. Pratinjau langsung; PDF bersih CV/lamaran dengan donasi mulai Rp1.000.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://rayliziie-official.my.id/template">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rayliziie Official">
 <meta property="og:locale" content="id_ID">
-<meta property="og:title" content="Generator Invoice, Kwitansi, Surat Lamaran & CV Gratis — Rayliziie Official">
-<meta property="og:description" content="Buat invoice, kwitansi, surat lamaran kerja, dan CV sederhana secara gratis: isi form, pratinjau langsung, cetak atau simpan PDF. Tanpa daftar, data tidak dikirim ke server.">
+<meta property="og:title" content="Template CV Profesional & Surat Lamaran Kerja — Rayliziie Official">
+<meta property="og:description" content="6 template CV profesional dan 4 gaya surat lamaran kerja berbahasa Indonesia, plus generator invoice & kwitansi gratis.">
 <meta property="og:url" content="https://rayliziie-official.my.id/template">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231A365D'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
@@ -38,15 +38,15 @@
 </header>
 <div class="wrap page-head">
   <span class="tag">Generator Dokumen</span>
-  <h1>Generator Invoice, Kwitansi, Surat Lamaran & CV</h1>
-  <p>Isi formulir di kiri, pratinjau dokumen berubah langsung di kanan. Klik Cetak / Simpan PDF untuk mencetak atau menyimpan sebagai PDF. Data tidak dikirim ke server.</p>
+  <h1>Template CV, Surat Lamaran, Invoice & Kwitansi</h1>
+  <p>Pilih <b>6 desain CV profesional</b> dan <b>4 gaya surat lamaran</b> dengan bahasa formal yang siap dibaca HRD, atau buat invoice & kwitansi gratis. Pratinjau CV/lamaran ber-watermark; PDF bersih dibuka dengan donasi mulai <b>Rp1.000</b> via QRIS/transfer. Data formulir tidak dikirim ke server.</p>
 </div>
 <section class="block"><div class="wrap">
   <div class="tabs no-print" role="tablist" aria-label="Jenis dokumen">
     <button class="chip on" type="button" data-doc-tab="invoice">Invoice</button>
     <button class="chip" type="button" data-doc-tab="kwitansi">Kwitansi</button>
     <button class="chip" type="button" data-doc-tab="lamaran">Surat Lamaran</button>
-    <button class="chip" type="button" data-doc-tab="cv">CV Sederhana</button>
+    <button class="chip" type="button" data-doc-tab="cv">CV Profesional</button>
   </div>
   <div class="tpl-layout">
     <div class="no-print">
@@ -62,7 +62,7 @@
           <label class="f"><span>Qty</span><input type="number" id="inv-qty" value="1" min="0"></label>
           <label class="f"><span>Harga satuan (Rp)</span><input type="number" id="inv-harga" value="500000" min="0"></label>
         </div>
-        <label class="f"><span>Catatan pembayaran</span><textarea id="inv-catatan" rows="2" placeholder="mis. Transfer ke BCA 1234567890 a.n. ... jatuh tempo 7 hari"></textarea></label>
+        <label class="f"><span>Catatan pembayaran</span><textarea id="inv-catatan" rows="2" placeholder="mis. Transfer ke rekening Anda a.n. ... jatuh tempo 7 hari"></textarea></label>
         <label class="f"><span>Nama penanda tangan</span><input id="inv-ttd" placeholder="Nama Anda"></label>
       </div>
       <div class="card" data-doc-form="kwitansi" style="display:none"><h3>Data Kwitansi</h3>
@@ -79,6 +79,12 @@
         </div>
       </div>
       <div class="card" data-doc-form="lamaran" style="display:none"><h3>Data Surat Lamaran</h3>
+        <label class="f"><span>Gaya surat</span><select id="lam-gaya">
+          <option value="formal-klasik">Formal Klasik — baku & lengkap</option>
+          <option value="modern-ringkas">Modern Ringkas — singkat, langsung ke inti</option>
+          <option value="fresh-graduate">Fresh Graduate — lulusan baru</option>
+          <option value="berpengalaman">Berpengalaman — menonjolkan rekam kerja</option>
+        </select></label>
         <div class="form-grid">
           <label class="f"><span>Kota</span><input id="lam-kota" placeholder="mis. Medan"></label>
           <label class="f"><span>Tanggal</span><input type="date" id="lam-tanggal"></label>
@@ -92,25 +98,65 @@
           <label class="f"><span>No. telepon</span><input id="lam-telepon" placeholder="08xx"></label>
           <label class="f"><span>Email</span><input id="lam-email" placeholder="nama@email.com"></label>
         </div>
-        <label class="f"><span>Paragraf pendukung</span><textarea id="lam-isi" rows="3" placeholder="Ceritakan singkat pengalaman/keahlian yang relevan dengan posisi ini."></textarea></label>
+        <label class="f"><span>Sumber info lowongan (opsional)</span><input id="lam-sumber" placeholder="mis. situs resmi perusahaan / LinkedIn / JobStreet"></label>
+        <label class="f"><span>Pengalaman & keahlian relevan</span><textarea id="lam-isi" rows="3" placeholder="Tulis fakta tentang Anda: pengalaman, pencapaian terukur, keahlian yang relevan dengan posisi ini. Jangan mengarang — HRD akan memverifikasi."></textarea></label>
       </div>
       <div class="card" data-doc-form="cv" style="display:none"><h3>Data CV</h3>
+        <label class="f"><span>Desain CV</span><select id="cv-desain">
+          <option value="klasik-ats">Klasik ATS — paling aman untuk sistem HRD</option>
+          <option value="modern-minimal">Modern Minimal — bersih & ringkas</option>
+          <option value="korporat-navy">Korporat Navy — formal perusahaan</option>
+          <option value="kreatif-teal">Kreatif Teal — dua kolom, industri kreatif</option>
+          <option value="fresh-graduate">Fresh Graduate — pendidikan di depan</option>
+          <option value="eksekutif">Eksekutif — elegan & berwibawa</option>
+        </select></label>
         <label class="f"><span>Nama lengkap</span><input id="cv-nama" placeholder="Nama Anda"></label>
         <div class="form-grid">
           <label class="f"><span>Jabatan / profesi</span><input id="cv-jabatan" placeholder="mis. Ahli Gizi"></label>
           <label class="f"><span>Kontak</span><input id="cv-kontak" placeholder="Kota · 08xx · email"></label>
         </div>
         <label class="f"><span>Ringkasan</span><textarea id="cv-ringkasan" rows="3" placeholder="2-3 kalimat tentang diri dan keahlian utama Anda."></textarea></label>
-        <label class="f"><span>Pengalaman (satu per baris)</span><textarea id="cv-pengalaman" rows="4" placeholder="2023–sekarang — Staf Gizi, RS Contoh&#10;2021–2023 — Enumerator penelitian"></textarea></label>
+        <label class="f"><span>Pengalaman (satu per baris)</span><textarea id="cv-pengalaman" rows="4" placeholder="2023–sekarang — Staf Gizi, RS Contoh: menangani ... (pencapaian terukur)&#10;2021–2023 — Enumerator penelitian: ..."></textarea></label>
         <label class="f"><span>Pendidikan (satu per baris)</span><textarea id="cv-pendidikan" rows="3" placeholder="2017–2021 — S1 Gizi, Universitas ..."></textarea></label>
         <label class="f"><span>Keahlian</span><textarea id="cv-keahlian" rows="2" placeholder="SPSS, food recall, Microsoft Excel, ..."></textarea></label>
       </div>
-      <p style="margin-top:16px"><button class="btn navy" id="btn-print-doc" type="button">Cetak / Simpan PDF</button></p>
+      <p style="margin-top:16px"><button class="btn navy" id="btn-print-doc" type="button">Cetak / Simpan PDF</button>
+      <button class="btn" id="btn-print-watermark" type="button" style="display:none">Download dengan Watermark (Gratis)</button></p>
+      <p id="doc-pay-status" style="color:var(--muted);font-size:.9rem"></p>
       <p style="color:var(--muted);font-size:.9rem">Pada dialog cetak, pilih tujuan “Simpan sebagai PDF” untuk mengunduh berkas PDF. Hanya dokumennya yang tercetak.</p>
     </div>
     <div class="doc-preview" id="doc-preview" aria-label="Pratinjau dokumen"></div>
   </div>
 </div></section>
+
+<div class="pay-overlay" id="pay-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pay-title">
+  <div class="pay-box">
+    <button class="pay-close" type="button" data-pay-close aria-label="Tutup">×</button>
+    <h2 id="pay-title">Donasi untuk PDF Bersih</h2>
+    <p>Pratinjau CV & surat lamaran ber-watermark <b>PT Rayliziie Media Digital</b>. Berdonasi minimal <b>Rp1.000</b> untuk membuka PDF bersih tanpa watermark, sekaligus mendukung layanan ini tetap berjalan.</p>
+    <h3>1. Pilih nominal donasi</h3>
+    <div class="btn-row">
+      <button class="chip on" type="button" data-nominal="1000">Rp1.000</button>
+      <button class="chip" type="button" data-nominal="2000">Rp2.000</button>
+      <button class="chip" type="button" data-nominal="5000">Rp5.000</button>
+    </div>
+    <label class="f"><span>Atau nominal lain (minimal Rp1.000)</span><input type="number" id="pay-custom" min="1000" step="500" placeholder="mis. 10000"></label>
+    <h3>2. Bayar via QRIS / Transfer</h3>
+    <div id="pay-methods"></div>
+    <h3>3. Kirim bukti pembayaran ke admin</h3>
+    <label class="f"><span>Nama pengirim (sesuai bukti)</span><input id="pay-payer" placeholder="Nama Anda"></label>
+    <label class="f"><span>Gambar bukti pembayaran</span><input type="file" id="pay-proof" accept="image/*"></label>
+    <img id="pay-proof-preview" class="pay-proof-img" alt="Pratinjau bukti pembayaran" hidden>
+    <p class="muted" style="font-size:.88rem">Gambar bukti hanya ditampilkan di browser Anda dan <b>tidak dikirim ke server</b> dari halaman ini. Tombol di bawah membuka kontak admin; kirim gambar buktinya di sana untuk diverifikasi manual.</p>
+    <p><button class="btn" id="pay-send-proof" type="button">Kirim Bukti ke Admin</button>
+    <a class="btn navy" href="https://www.instagram.com/akar.tuntas" target="_blank" rel="noopener">Hubungi Admin</a></p>
+    <h3>4. Masukkan kode buka kunci dari admin</h3>
+    <label class="f"><span>Kode buka kunci</span><input id="pay-code" placeholder="Kode dari admin setelah bukti terverifikasi" autocomplete="off"></label>
+    <p><button class="btn navy" id="pay-unlock" type="button">Buka PDF Bersih</button></p>
+    <p class="pay-msg" id="pay-msg" role="status"></p>
+    <p class="muted" style="font-size:.82rem">Catatan: verifikasi pembayaran dilakukan manual oleh admin. Kode berlaku untuk sesi browser ini. Jangan transfer ke rekening/nomor selain yang tercantum resmi di halaman ini.</p>
+  </div>
+</div>
 
 <footer class="site">
   <div class="wrap">
@@ -145,5 +191,7 @@
   </div>
 </footer>
 <script src="app.js"></script>
+<script src="payment-config.js"></script>
+<script src="template.js"></script>
 </body>
 </html>

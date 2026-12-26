@@ -114,3 +114,58 @@ footer.site li{margin-bottom:8px;font-size:.92rem}
  .doc-preview{border:0;box-shadow:none;padding:0;min-height:0}
  section.block{padding:0}
 }
+/* CV designs + lamaran */
+.doc-sheet{position:relative}
+.doc-watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
+.doc-watermark span{transform:rotate(-32deg);font-size:clamp(1.1rem,3.4vw,2rem);font-weight:800;letter-spacing:.08em;color:rgba(26,54,93,.16);white-space:nowrap;text-align:center}
+.doc-preview .doc-plain td{border-bottom:0;padding:3px 6px}
+.lamaran p{margin:0 0 12px;line-height:1.65;text-align:justify}
+.lamaran-modern-ringkas p{text-align:left}
+.cv h2{font-size:1.7rem;margin:0}
+.cv-sub{font-weight:700;color:var(--teal-dark);margin:2px 0 4px}
+.cv-sec{margin-top:18px}
+.cv-sec h3{margin:0 0 6px;font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;color:var(--navy)}
+.cv-sec p{margin:0;line-height:1.6}
+.cv-list{margin:0;padding-left:18px;line-height:1.65}
+.cv-ats{font-family:Arial,Helvetica,sans-serif}
+.cv-ats .cv-sec h3{border-bottom:1.5px solid #1A202C;padding-bottom:3px;color:#1A202C}
+.cv-minimal h2{font-weight:800;letter-spacing:-.02em}
+.cv-minimal .cv-sec h3{color:var(--teal-dark)}
+.cv-navy .cv-head{background:var(--navy);color:#fff;margin:-36px -40px 20px;padding:28px 40px}
+.cv-navy .cv-head h2{color:#fff}
+.cv-navy .cv-head p{margin:2px 0;color:#B2F5EA;font-weight:700}
+.cv-navy .cv-head .cv-head-contact{color:rgba(255,255,255,.8);font-weight:400;font-size:.9rem}
+.cv-teal{display:grid;grid-template-columns:1fr 1.6fr;gap:26px}
+.cv-teal .cv-side{background:#E6FFFA;border-radius:12px;padding:20px}
+.cv-teal .cv-side h2{font-size:1.35rem}
+.cv-teal .cv-side-contact{font-size:.9rem;color:#285E61;line-height:1.6}
+.cv-fresh h2{color:var(--teal-dark)}
+.cv-fresh .cv-sec h3{background:#E6FFFA;border-radius:6px;padding:5px 10px}
+.cv-exec{text-align:left}
+.cv-exec-kicker{text-transform:uppercase;letter-spacing:.28em;font-size:.72rem;color:#975A16;margin:0 0 6px;font-weight:700}
+.cv-exec h2{font-family:Georgia,'Times New Roman',serif;font-size:2rem;color:#1A202C}
+.cv-exec .cv-sec h3{color:#975A16;border-bottom:1px solid #ECC94B;padding-bottom:3px}
+/* Payment modal */
+body.modal-open{overflow:hidden}
+.pay-overlay{position:fixed;inset:0;background:rgba(15,32,54,.62);z-index:60;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:22px 14px}
+.pay-overlay[hidden]{display:none}
+.pay-box{background:#fff;border-radius:18px;max-width:560px;width:100%;padding:26px 28px;position:relative;color:#1A202C}
+.pay-box h2{margin:0 36px 8px 0;color:var(--navy)}
+.pay-box h3{margin:20px 0 8px;color:var(--navy);font-size:1rem}
+.pay-close{position:absolute;top:12px;right:14px;background:#EDF2F7;border:0;width:36px;height:36px;border-radius:50%;font-size:1.25rem;cursor:pointer;color:var(--navy)}
+.pay-method{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.pay-method h4{margin:0 0 6px;color:var(--navy)}
+.pay-method p{margin:3px 0}
+.pay-qris{max-width:240px;width:100%;border:1px solid var(--line);border-radius:10px}
+.pay-number{font-size:1.2rem;font-weight:800;letter-spacing:.04em;color:var(--navy)}
+.pay-note{background:#FFF5EB;border:1px solid #FBD38D;border-radius:12px;padding:14px 16px;color:#7B341E}
+.pay-proof-img{max-width:100%;max-height:260px;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.pay-msg{min-height:1.2em;font-weight:600}
+.pay-msg.err{color:#C53030}
+.pay-msg.ok{color:var(--teal-dark)}
+@media(max-width:680px){.cv-teal{grid-template-columns:1fr}.cv-navy .cv-head{margin:-24px -20px 18px;padding:22px 20px}.pay-box{padding:20px}}
+@media print{
+ .pay-overlay{display:none!important}
+ .doc-watermark span{color:rgba(26,54,93,.18);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .cv-navy .cv-head,.cv-teal .cv-side,.cv-fresh .cv-sec h3{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
