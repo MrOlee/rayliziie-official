@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Template CV Profesional & Surat Lamaran Kerja — Rayliziie Official</title>
-<meta name="description" content="6 template CV profesional dan 4 gaya surat lamaran kerja berbahasa Indonesia, plus generator invoice & kwitansi gratis. Pratinjau langsung; PDF bersih CV/lamaran dengan donasi mulai Rp1.000.">
+<meta name="description" content="10 template CV profesional dan 10 gaya surat lamaran kerja berbahasa Indonesia, plus generator invoice & kwitansi gratis. Pratinjau langsung; PDF bersih CV/lamaran dengan donasi mulai Rp1.000.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://rayliziie-official.my.id/template">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rayliziie Official">
 <meta property="og:locale" content="id_ID">
 <meta property="og:title" content="Template CV Profesional & Surat Lamaran Kerja — Rayliziie Official">
-<meta property="og:description" content="6 template CV profesional dan 4 gaya surat lamaran kerja berbahasa Indonesia, plus generator invoice & kwitansi gratis.">
+<meta property="og:description" content="10 template CV profesional dan 10 gaya surat lamaran kerja berbahasa Indonesia, plus generator invoice & kwitansi gratis.">
 <meta property="og:url" content="https://rayliziie-official.my.id/template">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231A365D'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
@@ -39,7 +39,7 @@
 <div class="wrap page-head">
   <span class="tag">Generator Dokumen</span>
   <h1>Template CV, Surat Lamaran, Invoice & Kwitansi</h1>
-  <p>Pilih <b>6 desain CV profesional</b> dan <b>4 gaya surat lamaran</b> dengan bahasa formal yang siap dibaca HRD, atau buat invoice & kwitansi gratis. Pratinjau CV/lamaran ber-watermark; PDF bersih dibuka dengan donasi mulai <b>Rp1.000</b> via QRIS/transfer. Data formulir tidak dikirim ke server.</p>
+  <p>Pilih <b>10 desain CV profesional</b> dan <b>10 gaya surat lamaran</b> dengan bahasa formal yang siap dibaca HRD, atau buat invoice & kwitansi gratis. Pratinjau CV/lamaran ber-watermark; PDF bersih dibuka dengan donasi mulai <b>Rp1.000</b> via QRIS/transfer. Data formulir tidak dikirim ke server.</p>
 </div>
 <section class="block"><div class="wrap">
   <div class="tabs no-print" role="tablist" aria-label="Jenis dokumen">
@@ -50,6 +50,16 @@
   </div>
   <div class="tpl-layout">
     <div class="no-print">
+      <div class="card"><h3>Ukuran Kertas</h3>
+        <label class="f"><span>Mode kertas dokumen</span><select id="paper-size">
+          <option value="a4">A4 — 210 x 297 mm (paling umum untuk CV & lamaran)</option>
+          <option value="f4">F4 / Folio — 215 x 330 mm</option>
+          <option value="legal">Legal — 216 x 356 mm</option>
+          <option value="letter">Letter — 216 x 279 mm</option>
+          <option value="a5">A5 — 148 x 210 mm</option>
+        </select></label>
+        <p id="paper-info" style="color:var(--muted);font-size:.9rem;margin:0"></p>
+      </div>
       <div class="card" data-doc-form="invoice"><h3>Data Invoice</h3>
         <div class="form-grid">
           <label class="f"><span>Nomor invoice</span><input id="inv-nomor" value="INV-001"></label>
@@ -84,6 +94,12 @@
           <option value="modern-ringkas">Modern Ringkas — singkat, langsung ke inti</option>
           <option value="fresh-graduate">Fresh Graduate — lulusan baru</option>
           <option value="berpengalaman">Berpengalaman — menonjolkan rekam kerja</option>
+          <option value="via-email">Via Email — lamaran dikirim lewat email</option>
+          <option value="referensi-karyawan">Referensi Karyawan — rekomendasi orang dalam</option>
+          <option value="magang">Magang / Internship — permohonan magang</option>
+          <option value="spg-retail">SPG / Retail — penjualan & toko</option>
+          <option value="admin">Admin — administrasi & perkantoran</option>
+          <option value="teknisi-operator">Teknisi / Operator — lapangan & produksi</option>
         </select></label>
         <div class="form-grid">
           <label class="f"><span>Kota</span><input id="lam-kota" placeholder="mis. Medan"></label>
@@ -109,7 +125,15 @@
           <option value="kreatif-teal">Kreatif Teal — dua kolom, industri kreatif</option>
           <option value="fresh-graduate">Fresh Graduate — pendidikan di depan</option>
           <option value="eksekutif">Eksekutif — elegan & berwibawa</option>
+          <option value="dua-kolom-foto">Dua Kolom Foto — sidebar + foto bulat</option>
+          <option value="garis-minimal">Garis Minimal — sederhana, garis aksen</option>
+          <option value="biru-korporat">Biru Korporat — header biru profesional</option>
+          <option value="hijau-segar">Hijau Segar — aksen hijau, foto bulat</option>
         </select></label>
+        <label class="f"><span>Foto CV (JPG/PNG, maks 5 MB)</span><input type="file" id="cv-foto" accept="image/jpeg,image/png"></label>
+        <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cv-foto-tampil" checked style="width:auto"> <span style="margin:0">Tampilkan foto di CV</span></label>
+        <p style="margin:0 0 8px"><button class="btn small navy" id="cv-foto-hapus" type="button" style="display:none">Hapus Foto</button></p>
+        <p id="cv-foto-status" style="font-size:.9rem;margin:0 0 14px">Foto hanya diproses di browser Anda dan tidak diunggah ke server. Gunakan foto formal berlatar polos agar terlihat profesional.</p>
         <label class="f"><span>Nama lengkap</span><input id="cv-nama" placeholder="Nama Anda"></label>
         <div class="form-grid">
           <label class="f"><span>Jabatan / profesi</span><input id="cv-jabatan" placeholder="mis. Ahli Gizi"></label>

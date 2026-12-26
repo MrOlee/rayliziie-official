@@ -169,3 +169,36 @@ body.modal-open{overflow:hidden}
  .doc-watermark span{color:rgba(26,54,93,.18);-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .cv-navy .cv-head,.cv-teal .cv-side,.cv-fresh .cv-sec h3{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* Paper preview, CV photo, extra designs */
+.doc-preview{overflow:auto;max-height:1100px}
+.doc-preview[data-paper="a5"]{font-size:.85rem}
+.doc-preview[data-paper="legal"]{max-height:1250px}
+.cv-head-flex{display:flex;gap:18px;align-items:flex-start;justify-content:space-between}
+.cv-head-text{min-width:0;flex:1}
+.cv-photo{width:104px;height:130px;object-fit:cover;flex:none;border:2px solid rgba(26,54,93,.15);background:#EDF2F7}
+.cv-photo-bulat{width:112px;height:112px;border-radius:50%}
+.cv-photo-kotak{border-radius:8px}
+.cv-side .cv-photo{display:block;margin:0 auto 14px}
+.cv-duakolom{display:grid;grid-template-columns:1fr 1.7fr;gap:26px}
+.cv-duakolom .cv-side{background:var(--navy);color:#fff;border-radius:12px;padding:22px}
+.cv-duakolom .cv-side h2{color:#fff;font-size:1.35rem}
+.cv-duakolom .cv-sub{color:#B2F5EA}
+.cv-duakolom .cv-side-contact{font-size:.9rem;color:rgba(255,255,255,.85);line-height:1.6}
+.cv-duakolom .cv-side .cv-sec h3{color:#B2F5EA}
+.cv-garis{border-left:5px solid var(--teal);padding-left:22px}
+.cv-garis .cv-sec h3{color:var(--teal-dark)}
+.cv-biru .cv-head{background:#2B6CB0;color:#fff;margin:-36px -40px 20px;padding:28px 40px}
+.cv-biru .cv-head h2{color:#fff}
+.cv-biru .cv-head p{margin:2px 0;color:#BEE3F8;font-weight:700}
+.cv-biru .cv-head .cv-head-contact{color:rgba(255,255,255,.85);font-weight:400;font-size:.9rem}
+.cv-biru .cv-sec h3{color:#2B6CB0;border-bottom:2px solid #BEE3F8;padding-bottom:3px}
+.cv-hijau h2{color:#276749}
+.cv-hijau .cv-sub{color:#2F855A}
+.cv-hijau .cv-sec h3{color:#276749;background:#F0FFF4;border-radius:6px;padding:5px 10px}
+.cv-hijau .cv-photo{border-color:#9AE6B4}
+@media(max-width:680px){.cv-duakolom{grid-template-columns:1fr}.cv-biru .cv-head{margin:-24px -20px 18px;padding:22px 20px}.cv-photo{width:84px;height:105px}.cv-photo-bulat{width:90px;height:90px}}
+@media print{
+ .doc-preview{overflow:visible;max-height:none;aspect-ratio:auto!important}
+ .cv-duakolom .cv-side,.cv-biru .cv-head,.cv-hijau .cv-sec h3{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .cv-photo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

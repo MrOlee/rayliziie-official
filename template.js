@@ -9,6 +9,29 @@
 
 var DONASI_MIN = 1000;
 
+/* Ukuran kertas dalam milimeter (lebar x tinggi, potret). */
+var KERTAS = {
+  'a4': { label: 'A4', lebar: 210, tinggi: 297, margin: 15 },
+  'f4': { label: 'F4 / Folio', lebar: 215, tinggi: 330, margin: 15 },
+  'legal': { label: 'Legal', lebar: 216, tinggi: 356, margin: 15 },
+  'letter': { label: 'Letter', lebar: 216, tinggi: 279, margin: 15 },
+  'a5': { label: 'A5', lebar: 148, tinggi: 210, margin: 12 }
+};
+var DESAIN_CV = ['klasik-ats', 'modern-minimal', 'korporat-navy', 'kreatif-teal', 'fresh-graduate', 'eksekutif', 'dua-kolom-foto', 'garis-minimal', 'biru-korporat', 'hijau-segar'];
+var GAYA_LAMARAN = ['formal-klasik', 'modern-ringkas', 'fresh-graduate', 'berpengalaman', 'via-email', 'referensi-karyawan', 'magang', 'spg-retail', 'admin', 'teknisi-operator'];
+var FOTO_MAKS_BYTE = 5 * 1024 * 1024;
+
+function validasiFoto(file) {
+  if (!file) return { ok: false, pesan: 'Pilih berkas foto terlebih dahulu.' };
+  var tipe = String(file.type || '').toLowerCase();
+  if (tipe !== 'image/jpeg' && tipe !== 'image/png') {
+    return { ok: false, pesan: 'Foto harus berformat JPG atau PNG.' };
+  }
+  if (!(Number(file.size) > 0)) return { ok: false, pesan: 'Berkas foto kosong atau tidak terbaca.' };
+  if (Number(file.size) > FOTO_MAKS_BYTE) return { ok: false, pesan: 'Ukuran foto maksimal 5 MB. Kompres atau pilih foto lain.' };
+  return { ok: true };
+}
+
 function validasiNominal(nominal) {
   var n = Number(nominal);
   if (!isFinite(n) || n < DONASI_MIN) return { ok: false, pesan: 'Nominal donasi minimal Rp1.000.' };
@@ -37,7 +60,7 @@ function cekKodeBuka(kode, hashTersimpan) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { validasiNominal: validasiNominal, sha256Hex: sha256Hex, cekKodeBuka: cekKodeBuka, DONASI_MIN: DONASI_MIN };
+  module.exports = { validasiNominal: validasiNominal, sha256Hex: sha256Hex, cekKodeBuka: cekKodeBuka, DONASI_MIN: DONASI_MIN, KERTAS: KERTAS, DESAIN_CV: DESAIN_CV, GAYA_LAMARAN: GAYA_LAMARAN, validasiFoto: validasiFoto, FOTO_MAKS_BYTE: FOTO_MAKS_BYTE };
 }
 
 if (typeof document !== 'undefined') {
@@ -48,6 +71,7 @@ if (typeof document !== 'undefined') {
     var forms = document.querySelectorAll('[data-doc-form]');
     var unlocked = false;
     try { unlocked = sessionStorage.getItem('rayliziie-doc-unlocked') === '1'; } catch (e) { unlocked = false; }
+    var fotoDataUrl = '';
 
     function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     function fv(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
@@ -155,6 +179,64 @@ if (typeof document !== 'undefined') {
           '<p>Saya berharap dapat mendiskusikan lebih lanjut bagaimana pengalaman saya dapat mendukung kebutuhan perusahaan. CV terlampir untuk Bapak/Ibu tinjau; saya dapat dihubungi di ' +
           esc(d.telepon || '-') + (d.email ? ' atau ' + esc(d.email) : '') + '.</p>' +
           '<p>Atas perhatian Bapak/Ibu, saya mengucapkan terima kasih.</p>' + tandaTangan(d.nama);
+      },
+      'via-email': function (d) {
+        return kepalaLamaran(d) + '<p>Dengan hormat,</p>' +
+          '<p>Melalui email ini, saya <b>' + esc(d.nama) + '</b>' + (d.pendidikan ? ' (' + esc(d.pendidikan) + ')' : '') +
+          ' mengajukan lamaran untuk posisi <b>' + esc(d.posisi) + '</b>' +
+          (d.sumber ? ' berdasarkan informasi yang saya peroleh dari ' + esc(d.sumber) : '') + '.</p>' +
+          (d.isi ? '<p>' + esc(d.isi) + '</p>' : '') +
+          '<p>Bersama surat ini saya lampirkan CV dalam format PDF untuk Bapak/Ibu tinjau. Saya bersedia mengikuti tahapan seleksi, baik secara daring maupun luring, sesuai jadwal perusahaan.</p>' +
+          '<p>Demikian saya sampaikan. Atas perhatian Bapak/Ibu, saya mengucapkan terima kasih.</p>' + tandaTangan(d.nama);
+      },
+      'referensi-karyawan': function (d) {
+        return kepalaLamaran(d) + '<p>Dengan hormat,</p>' +
+          '<p>Saya, <b>' + esc(d.nama) + '</b>' + (d.pendidikan ? ' (' + esc(d.pendidikan) + ')' : '') +
+          ', mengajukan lamaran untuk posisi <b>' + esc(d.posisi) + '</b>. Informasi lowongan ini saya peroleh melalui rekomendasi karyawan perusahaan' +
+          (d.sumber ? ' (' + esc(d.sumber) + ')' : '') + ', dan saya tertarik untuk berkontribusi secara profesional.</p>' +
+          (d.isi ? '<p>' + esc(d.isi) + '</p>' : '') +
+          '<p>Saya memahami rekomendasi bukan jaminan penerimaan; karena itu saya siap dinilai berdasarkan kualifikasi dan hasil seleksi. CV terlampir sebagai bahan pertimbangan.</p>' +
+          '<p>Atas kesempatan yang diberikan, saya mengucapkan terima kasih.</p>' + tandaTangan(d.nama);
+      },
+      'magang': function (d) {
+        return kepalaLamaran(d) + '<p>Dengan hormat,</p>' +
+          '<p>Saya yang bertanda tangan di bawah ini:</p>' + identitasLamaran(d) +
+          '<p>Mengajukan permohonan magang untuk posisi <b>' + esc(d.posisi) + '</b>' +
+          (d.sumber ? ' berdasarkan informasi dari ' + esc(d.sumber) : '') + '. ' +
+          (d.isi ? esc(d.isi) + ' ' : '') +
+          'Saya ingin menerapkan ilmu yang saya pelajari, memahami proses kerja nyata, dan belajar dari tim yang berpengalaman.</p>' +
+          '<p>Saya bersedia mengikuti aturan, jadwal, dan penugasan selama masa magang, serta menjaga kerahasiaan data perusahaan. CV dan dokumen pendukung saya lampirkan.</p>' +
+          '<p>Demikian permohonan ini saya sampaikan. Atas perhatian Bapak/Ibu, saya mengucapkan terima kasih.</p>' + tandaTangan(d.nama);
+      },
+      'spg-retail': function (d) {
+        return kepalaLamaran(d) + '<p>Dengan hormat,</p>' +
+          '<p>Saya, <b>' + esc(d.nama) + '</b>' + (d.pendidikan ? ' (' + esc(d.pendidikan) + ')' : '') +
+          ', melamar posisi <b>' + esc(d.posisi) + '</b>' +
+          (d.sumber ? ' berdasarkan informasi lowongan dari ' + esc(d.sumber) : '') + '.</p>' +
+          (d.isi ? '<p>' + esc(d.isi) + '</p>' : '') +
+          '<p>Saya terbiasa melayani pelanggan dengan ramah, menjelaskan produk dengan jujur, menjaga kerapian area pajang, dan bekerja dengan target penjualan. Saya bersedia bekerja dengan jadwal shift, termasuk akhir pekan dan hari libur, sesuai kebutuhan toko.</p>' +
+          '<p>CV terlampir untuk Bapak/Ibu pertimbangkan. Saya dapat dihubungi di ' + esc(d.telepon || '-') + (d.email ? ' atau ' + esc(d.email) : '') + '.</p>' +
+          '<p>Atas perhatian Bapak/Ibu, saya mengucapkan terima kasih.</p>' + tandaTangan(d.nama);
+      },
+      'admin': function (d) {
+        return kepalaLamaran(d) + '<p>Dengan hormat,</p>' +
+          '<p>Saya, <b>' + esc(d.nama) + '</b>' + (d.pendidikan ? ' (' + esc(d.pendidikan) + ')' : '') +
+          ', mengajukan lamaran untuk posisi <b>' + esc(d.posisi) + '</b>' +
+          (d.sumber ? ' berdasarkan informasi dari ' + esc(d.sumber) : '') + '.</p>' +
+          (d.isi ? '<p>' + esc(d.isi) + '</p>' : '') +
+          '<p>Saya terbiasa mengelola dokumen dan data secara rapi, teliti memeriksa angka dan berkas, menyusun laporan, serta berkoordinasi melalui email dan aplikasi perkantoran. Saya menjaga kerahasiaan data perusahaan dan menyelesaikan pekerjaan sesuai tenggat.</p>' +
+          '<p>CV terlampir memuat rincian pengalaman saya. Saya siap mengikuti proses seleksi dan dapat dihubungi di ' + esc(d.telepon || '-') + (d.email ? ' atau ' + esc(d.email) : '') + '.</p>' +
+          '<p>Atas perhatian Bapak/Ibu, saya mengucapkan terima kasih.</p>' + tandaTangan(d.nama);
+      },
+      'teknisi-operator': function (d) {
+        return kepalaLamaran(d) + '<p>Dengan hormat,</p>' +
+          '<p>Saya, <b>' + esc(d.nama) + '</b>' + (d.pendidikan ? ' (' + esc(d.pendidikan) + ')' : '') +
+          ', melamar posisi <b>' + esc(d.posisi) + '</b>' +
+          (d.sumber ? ' berdasarkan informasi lowongan dari ' + esc(d.sumber) : '') + '.</p>' +
+          (d.isi ? '<p>' + esc(d.isi) + '</p>' : '') +
+          '<p>Saya memahami pentingnya keselamatan kerja, penggunaan alat pelindung diri, perawatan peralatan, dan pencatatan hasil kerja. Saya bersedia bekerja shift, mengikuti pelatihan, dan mematuhi standar operasional perusahaan.</p>' +
+          '<p>CV dan dokumen pendukung saya lampirkan. Saya siap mengikuti tes keterampilan dan wawancara sesuai jadwal perusahaan.</p>' +
+          '<p>Atas perhatian Bapak/Ibu, saya mengucapkan terima kasih.</p>' + tandaTangan(d.nama);
       }
     };
 
@@ -177,21 +259,33 @@ if (typeof document !== 'undefined') {
         seksiCV('Pendidikan', daftarHtml(d.pendidikan)) +
         seksiCV('Keahlian', daftarHtml(d.keahlian));
     }
+    function tampilFoto() {
+      var t = document.getElementById('cv-foto-tampil');
+      return Boolean(fotoDataUrl) && (!t || t.checked);
+    }
+    function fotoHtml(bentuk) {
+      return tampilFoto()
+        ? '<img class="cv-photo cv-photo-' + bentuk + '" src="' + fotoDataUrl + '" alt="Foto ' + esc(fv('cv-nama') || 'pelamar') + '">'
+        : '';
+    }
+    function kepalaFoto(d, bentuk, isiKepala) {
+      return '<div class="cv-head-flex"><div class="cv-head-text">' + isiKepala + '</div>' + fotoHtml(bentuk) + '</div>';
+    }
     var CV = {
       'klasik-ats': function (d) {
-        return '<div class="cv cv-ats"><h2>' + esc(d.nama) + '</h2>' +
-          '<p class="cv-sub">' + esc(d.jabatan) + '</p><p class="muted">' + esc(d.kontak) + '</p>' + badanCV(d) + '</div>';
+        return '<div class="cv cv-ats">' + kepalaFoto(d, 'kotak', '<h2>' + esc(d.nama) + '</h2>' +
+          '<p class="cv-sub">' + esc(d.jabatan) + '</p><p class="muted">' + esc(d.kontak) + '</p>') + badanCV(d) + '</div>';
       },
       'modern-minimal': function (d) {
-        return '<div class="cv cv-minimal"><h2>' + esc(d.nama) + '</h2>' +
-          '<p class="cv-sub">' + esc(d.jabatan) + (d.kontak ? ' — ' + esc(d.kontak) : '') + '</p>' + badanCV(d) + '</div>';
+        return '<div class="cv cv-minimal">' + kepalaFoto(d, 'bulat', '<h2>' + esc(d.nama) + '</h2>' +
+          '<p class="cv-sub">' + esc(d.jabatan) + (d.kontak ? ' — ' + esc(d.kontak) : '') + '</p>') + badanCV(d) + '</div>';
       },
       'korporat-navy': function (d) {
-        return '<div class="cv cv-navy"><div class="cv-head"><h2>' + esc(d.nama) + '</h2>' +
-          '<p>' + esc(d.jabatan) + '</p><p class="cv-head-contact">' + esc(d.kontak) + '</p></div>' + badanCV(d) + '</div>';
+        return '<div class="cv cv-navy"><div class="cv-head">' + kepalaFoto(d, 'kotak', '<h2>' + esc(d.nama) + '</h2>' +
+          '<p>' + esc(d.jabatan) + '</p><p class="cv-head-contact">' + esc(d.kontak) + '</p>') + '</div>' + badanCV(d) + '</div>';
       },
       'kreatif-teal': function (d) {
-        return '<div class="cv cv-teal"><aside class="cv-side"><h2>' + esc(d.nama) + '</h2>' +
+        return '<div class="cv cv-teal"><aside class="cv-side">' + fotoHtml('bulat') + '<h2>' + esc(d.nama) + '</h2>' +
           '<p class="cv-sub">' + esc(d.jabatan) + '</p><p class="cv-side-contact">' + baris(d.kontak) + '</p>' +
           seksiCV('Keahlian', daftarHtml(d.keahlian)) + '</aside><div class="cv-main">' +
           seksiCV('Ringkasan', d.ringkasan ? '<p>' + baris(d.ringkasan) + '</p>' : '') +
@@ -199,20 +293,67 @@ if (typeof document !== 'undefined') {
           seksiCV('Pendidikan', daftarHtml(d.pendidikan)) + '</div></div>';
       },
       'fresh-graduate': function (d) {
-        return '<div class="cv cv-fresh"><h2>' + esc(d.nama) + '</h2>' +
-          '<p class="cv-sub">' + esc(d.jabatan || 'Lulusan Baru') + '</p><p class="muted">' + esc(d.kontak) + '</p>' +
+        return '<div class="cv cv-fresh">' + kepalaFoto(d, 'bulat', '<h2>' + esc(d.nama) + '</h2>' +
+          '<p class="cv-sub">' + esc(d.jabatan || 'Lulusan Baru') + '</p><p class="muted">' + esc(d.kontak) + '</p>') +
           seksiCV('Profil', d.ringkasan ? '<p>' + baris(d.ringkasan) + '</p>' : '') +
           seksiCV('Pendidikan', daftarHtml(d.pendidikan)) +
           seksiCV('Pengalaman & Kegiatan', daftarHtml(d.pengalaman)) +
           seksiCV('Keahlian', daftarHtml(d.keahlian)) + '</div>';
       },
       'eksekutif': function (d) {
-        return '<div class="cv cv-exec"><p class="cv-exec-kicker">Curriculum Vitae</p><h2>' + esc(d.nama) + '</h2>' +
-          '<p class="cv-sub">' + esc(d.jabatan) + '</p><p class="muted">' + esc(d.kontak) + '</p>' + badanCV(d) + '</div>';
+        return '<div class="cv cv-exec">' + kepalaFoto(d, 'kotak', '<p class="cv-exec-kicker">Curriculum Vitae</p><h2>' + esc(d.nama) + '</h2>' +
+          '<p class="cv-sub">' + esc(d.jabatan) + '</p><p class="muted">' + esc(d.kontak) + '</p>') + badanCV(d) + '</div>';
+      },
+      'dua-kolom-foto': function (d) {
+        return '<div class="cv cv-duakolom"><aside class="cv-side">' + fotoHtml('bulat') +
+          '<h2>' + esc(d.nama) + '</h2><p class="cv-sub">' + esc(d.jabatan) + '</p>' +
+          '<p class="cv-side-contact">' + baris(d.kontak) + '</p>' +
+          seksiCV('Keahlian', daftarHtml(d.keahlian)) +
+          seksiCV('Pendidikan', daftarHtml(d.pendidikan)) +
+          '</aside><div class="cv-main">' +
+          seksiCV('Ringkasan', d.ringkasan ? '<p>' + baris(d.ringkasan) + '</p>' : '') +
+          seksiCV('Pengalaman', daftarHtml(d.pengalaman)) + '</div></div>';
+      },
+      'garis-minimal': function (d) {
+        return '<div class="cv cv-garis">' + kepalaFoto(d, 'kotak', '<h2>' + esc(d.nama) + '</h2>' +
+          '<p class="cv-sub">' + esc(d.jabatan) + '</p><p class="muted">' + esc(d.kontak) + '</p>') + badanCV(d) + '</div>';
+      },
+      'biru-korporat': function (d) {
+        return '<div class="cv cv-biru"><div class="cv-head">' + kepalaFoto(d, 'kotak', '<h2>' + esc(d.nama) + '</h2>' +
+          '<p>' + esc(d.jabatan) + '</p><p class="cv-head-contact">' + esc(d.kontak) + '</p>') + '</div>' + badanCV(d) + '</div>';
+      },
+      'hijau-segar': function (d) {
+        return '<div class="cv cv-hijau">' + kepalaFoto(d, 'bulat', '<h2>' + esc(d.nama) + '</h2>' +
+          '<p class="cv-sub">' + esc(d.jabatan) + '</p><p class="muted">' + esc(d.kontak) + '</p>') + badanCV(d) + '</div>';
       }
     };
 
+    function kertasAktif() {
+      var sel = document.getElementById('paper-size');
+      var kunci = sel ? sel.value : 'a4';
+      return KERTAS[kunci] ? kunci : 'a4';
+    }
+    function terapkanKertas() {
+      var kunci = kertasAktif();
+      var k = KERTAS[kunci];
+      var out = document.getElementById('doc-preview');
+      if (out) {
+        out.style.aspectRatio = k.lebar + ' / ' + k.tinggi;
+        out.setAttribute('data-paper', kunci);
+      }
+      var gaya = document.getElementById('paper-print-style');
+      if (!gaya) {
+        gaya = document.createElement('style');
+        gaya.id = 'paper-print-style';
+        document.head.appendChild(gaya);
+      }
+      gaya.textContent = '@page{size:' + k.lebar + 'mm ' + k.tinggi + 'mm;margin:' + k.margin + 'mm}';
+      var info = document.getElementById('paper-info');
+      if (info) info.textContent = 'Ukuran ' + k.label + ': ' + k.lebar + ' x ' + k.tinggi + ' mm. Pratinjau mengikuti rasio kertas; PDF mengikuti ukuran ini.';
+    }
+
     function renderDoc() {
+      terapkanKertas();
       var jenis = jenisAktif();
       var out = document.getElementById('doc-preview');
       if (!out) return;
@@ -313,6 +454,48 @@ if (typeof document !== 'undefined') {
       el.addEventListener('input', renderDoc);
       el.addEventListener('change', renderDoc);
     });
+
+    var paperSel = document.getElementById('paper-size');
+    if (paperSel) paperSel.addEventListener('change', renderDoc);
+
+    var fotoInput = document.getElementById('cv-foto');
+    var fotoStatus = document.getElementById('cv-foto-status');
+    var fotoHapus = document.getElementById('cv-foto-hapus');
+    function statusFoto(teks, ok) {
+      if (fotoStatus) { fotoStatus.textContent = teks; fotoStatus.style.color = ok ? 'var(--teal-dark)' : '#C53030'; }
+      if (fotoHapus) fotoHapus.style.display = fotoDataUrl ? '' : 'none';
+    }
+    if (fotoInput) fotoInput.addEventListener('change', function () {
+      var file = fotoInput.files && fotoInput.files[0];
+      var hasil = validasiFoto(file);
+      if (!hasil.ok) {
+        fotoDataUrl = '';
+        fotoInput.value = '';
+        statusFoto(hasil.pesan, false);
+        renderDoc();
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        fotoDataUrl = String(reader.result || '');
+        statusFoto('Foto terpasang di pratinjau CV. Foto hanya di browser Anda, tidak diunggah ke server.', true);
+        renderDoc();
+      };
+      reader.onerror = function () {
+        fotoDataUrl = '';
+        statusFoto('Foto tidak dapat dibaca. Coba berkas JPG/PNG lain.', false);
+        renderDoc();
+      };
+      reader.readAsDataURL(file);
+    });
+    if (fotoHapus) fotoHapus.addEventListener('click', function () {
+      fotoDataUrl = '';
+      if (fotoInput) fotoInput.value = '';
+      statusFoto('Foto dihapus dari CV.', true);
+      renderDoc();
+    });
+    var fotoToggle = document.getElementById('cv-foto-tampil');
+    if (fotoToggle) fotoToggle.addEventListener('change', renderDoc);
 
     var btnPrint = document.getElementById('btn-print-doc');
     if (btnPrint) btnPrint.addEventListener('click', function () {
